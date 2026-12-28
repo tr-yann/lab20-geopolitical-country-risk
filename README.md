@@ -43,7 +43,7 @@ All case data is synthetic. The laboratory does not provide intelligence collect
 ## Pathways
 International strategy; country and political risk; enterprise risk; industrial and infrastructure investment; institutional analysis; consulting; international management research; enterprise development.
 
-## Language
-See [README.fr.md](README.fr.md). Methodology, data dictionary, governance and specification contain substantive English and French material.
+## Worked case and language
+See the [bilingual worked case study](docs/CASE_STUDY_EN_FR.md) and [README.fr.md](README.fr.md). Methodology, data dictionary, governance and specification contain substantive English and French material.
 
 MIT License.
