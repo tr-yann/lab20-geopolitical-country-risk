@@ -25,10 +25,17 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          banned = {"\u2013", "\u2014", "\u200b", "\ufe0f"}
+          import unicodedata
+          banned_dashes = {"\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015", "\u2212"}
           files = [p for p in Path(".").rglob("*") if p.is_file() and p.suffix in {".md", ".py", ".yml", ".json"} and ".git" not in p.parts]
-          hits = [(str(p), c) for p in files for c in banned if c in p.read_text(encoding="utf-8")]
-          if hits:
-              raise SystemExit(f"Presentation character violations: {hits}")
-          print(f"Checked {len(files)} text files.")
+          findings = []
+          for path in files:
+              value = path.read_text(encoding="utf-8")
+              for char in value:
+                  category = unicodedata.category(char)
+                  if char in banned_dashes or category.startswith("S") or category == "Cf":
+                      findings.append((str(path), f"U+{ord(char):04X}", category))
+          if findings:
+              raise SystemExit(f"Presentation policy violations: {findings}")
+          print(f"Checked {len(files)} text files. No pictographic symbols, format controls or non-standard dash characters found.")
           PY
