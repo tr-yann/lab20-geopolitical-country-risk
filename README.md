@@ -30,6 +30,7 @@ Python 3.11 or later. No runtime third-party dependencies.
 ```bash
 python -m unittest discover -v
 python early_warning.py
+python run_sample.py
 ```
 
 ## Analytical discipline
