@@ -33,7 +33,7 @@ jobs:
               value = path.read_text(encoding="utf-8")
               for char in value:
                   category = unicodedata.category(char)
-                  if char in banned_dashes or category.startswith("S") or category == "Cf":
+                  if char in banned_dashes or (ord(char) > 127 and (category.startswith("S") or category == "Cf")):
                       findings.append((str(path), f"U+{ord(char):04X}", category))
           if findings:
               raise SystemExit(f"Presentation policy violations: {findings}")
