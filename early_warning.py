@@ -1,6 +1,7 @@
 """Deterministic early-warning indicator monitoring and escalation."""
 from dataclasses import dataclass
 from datetime import date
+from math import isfinite
 from typing import Sequence
 
 class IndicatorInputError(ValueError):
@@ -32,8 +33,12 @@ def assess_indicators(items: Sequence[Indicator], as_of: str, max_age_days: int 
     for x in items:
         if x.direction not in {"HIGHER_IS_WORSE","LOWER_IS_WORSE"}:
             raise IndicatorInputError("unsupported threshold direction")
+        if not all(isfinite(value) for value in (x.observed_value,x.warning_threshold,x.critical_threshold,x.confidence)):
+            raise IndicatorInputError("observations, thresholds and confidence must be finite")
         if not 0<=x.confidence<=1: raise IndicatorInputError("confidence must be between 0 and 1")
         if x.warning_threshold==x.critical_threshold: raise IndicatorInputError("thresholds must differ")
+        if not all(value.strip() for value in (x.name,x.unit,x.source_reference,x.owner,x.exposure_link)):
+            raise IndicatorInputError("name, unit, source, owner and exposure link are required")
         try: observed=date.fromisoformat(x.observed_on)
         except ValueError as exc: raise IndicatorInputError("observed_on must be an ISO date") from exc
         if observed>cutoff: raise IndicatorInputError("observation date cannot be after assessment cut-off")
@@ -44,8 +49,10 @@ def assess_indicators(items: Sequence[Indicator], as_of: str, max_age_days: int 
         else:
             if x.warning_threshold<=x.critical_threshold: raise IndicatorInputError("warning must be above critical")
             level="CRITICAL" if x.observed_value<=x.critical_threshold else "WARNING" if x.observed_value<=x.warning_threshold else "NORMAL"
-        if stale: level="DATA_STALE"
-        if level in {"WARNING","CRITICAL","DATA_STALE"}: escalations.append(x.indicator_id)
+        if stale:
+            level="STALE_CRITICAL" if level=="CRITICAL" else "STALE_WARNING" if level=="WARNING" else "DATA_STALE"
+        if level in {"WARNING","CRITICAL","STALE_WARNING","STALE_CRITICAL","DATA_STALE"}:
+            escalations.append(x.indicator_id)
         rows.append({"indicator_id":x.indicator_id,"name":x.name,"value":x.observed_value,"unit":x.unit,
                      "level":level,"age_days":age,"stale":stale,"confidence_pct":round(x.confidence*100,1),
                      "owner":x.owner,"exposure_link":x.exposure_link,"source_reference":x.source_reference})
