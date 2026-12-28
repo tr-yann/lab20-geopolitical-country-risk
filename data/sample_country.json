@@ -1,0 +1,18 @@
+{
+  "notice": "Synthetic training scenario. It does not describe or rate an actual country.",
+  "case_id": "SAMPLE-COUNTRY-001",
+  "country_label": "Country X",
+  "assessment_cutoff": "2026-06-30",
+  "purpose": "Illustrative market-entry screening for an industrial services operator",
+  "exposure": {"capital_commitment_m":25,"currency":"EUR","horizon_years":5,"workforce_range":"100-250","critical_import_dependency":true},
+  "dimensions": [
+    {"name":"political_and_institutional","weight":0.20,"likelihood":3,"impact":5,"control_effectiveness":0.25,"evidence_confidence":0.65},
+    {"name":"macroeconomic_and_currency","weight":0.15,"likelihood":4,"impact":4,"control_effectiveness":0.30,"evidence_confidence":0.80},
+    {"name":"regulatory_and_legal","weight":0.15,"likelihood":3,"impact":4,"control_effectiveness":0.35,"evidence_confidence":0.70},
+    {"name":"security_and_continuity","weight":0.15,"likelihood":2,"impact":5,"control_effectiveness":0.40,"evidence_confidence":0.55},
+    {"name":"supply_chain_and_infrastructure","weight":0.15,"likelihood":3,"impact":4,"control_effectiveness":0.30,"evidence_confidence":0.60},
+    {"name":"digital_and_data_sovereignty","weight":0.10,"likelihood":3,"impact":3,"control_effectiveness":0.35,"evidence_confidence":0.45},
+    {"name":"climate_and_environment","weight":0.10,"likelihood":2,"impact":4,"control_effectiveness":0.40,"evidence_confidence":0.50}
+  ],
+  "limits": ["Synthetic inputs","No live source verification","No legal or sanctions clearance","No entry recommendation"]
+}
