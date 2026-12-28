@@ -25,5 +25,11 @@ class EarlyWarningTests(unittest.TestCase):
     def test_future_observation_rejected(self):
         with self.assertRaises(IndicatorInputError):
             assess_indicators([self.item(observed_on="2027-01-01")],"2026-06-30")
+    def test_non_finite_observation_rejected(self):
+        with self.assertRaises(IndicatorInputError):
+            assess_indicators([self.item(observed_value=float("nan"))],"2026-06-30")
+    def test_stale_critical_signal_retains_severity(self):
+        result=assess_indicators([self.item(observed_value=25,observed_on="2025-01-01")],"2026-06-30")
+        self.assertEqual(result["indicators"][0]["level"],"STALE_CRITICAL")
 
 if __name__=="__main__": unittest.main()
