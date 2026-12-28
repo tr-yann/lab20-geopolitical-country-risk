@@ -21,6 +21,8 @@ jobs:
         run: python -m unittest discover -v
       - name: Compile sources
         run: python -m compileall -q .
+      - name: Run synthetic case
+        run: python run_sample.py
       - name: Content policy check
         run: |
           python - <<'PY'
